@@ -27,7 +27,7 @@ export default function CategoryBanner() {
                         width={2560}
                         height={500} />
                 </div>
-                <h2 className="text-white text-[2.5rem] pc:text-[3rem] absolute text-center top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">{category.title}</h2>
+                <h2 className="text-white text-[2.5rem] pc:text-[3rem] absolute text-center top-1/2 left-1/2 -translate-x-1/2 -translate-y-7.5">{category.title}</h2>
                 {category.categories && <TabMenu />}
             </div>
         </main>

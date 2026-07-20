@@ -2,14 +2,7 @@
 import { useEffect, useState } from "react";
 import Skeleton from "../common/Skeleton";
 import ProductItem from "./ProductItem";
-
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    spec: string | null
-    img: string;
-}
+import { PRODUCT_DATA, type Product } from "@/datas/products";
 
 interface ProductListProps {
     category: string | undefined;
@@ -25,12 +18,15 @@ export default function ProductList({ category }: ProductListProps) {
         const fetchProducts = async () => {
             try {
                 const response = await fetch("/api/product");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
+                if (!Array.isArray(data)) throw new Error("invalid response");
                 const filtered = data.filter((p: Product) => p.category === category);
                 setProducts(filtered);
-                setLoading(false);
             } catch (error) {
-                console.error("데이터 로딩 실패:", error);
+                setProducts(PRODUCT_DATA.filter((p) => p.category === category));
+            } finally {
+                setLoading(false);
             }
         };
 
